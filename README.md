@@ -1,6 +1,6 @@
 # STR Mission Applications
 
-This read-only prototype shows mission tasks, flights and currency requirements on a dashboard and exports the same five reports as plain text. The demo uses synthetic data for December 21–25, 2026, with December 23 fixed as today.
+This read-only prototype shows mission tasks, flights and currency requirements on a dashboard and exports the same five reports as plain text. The synthetic data has due dates from December 18 through December 30, 2026. The tracked text reports show December 23.
 
 Use a running Docker installation with Linux containers. Docker builds Java and Maven dependencies inside the image. The examples use PowerShell from the repository root and require port 8080 for the dashboard.
 
@@ -9,22 +9,50 @@ Use a running Docker installation with Linux containers. Docker builds Java and 
 Build from the repository root in PowerShell.
 
 ```powershell
-docker build -t str-mission-app .
+docker build -t str-mission-app:dynamic .
 ```
 
 Start the [local dashboard](http://127.0.0.1:8080/) with the following command.
 
 ```powershell
-docker run --rm -p 127.0.0.1:8080:8080 str-mission-app
+docker run --rm -p 127.0.0.1:8080:8080 str-mission-app:dynamic
 ```
 
-Press Ctrl+C in that terminal to stop the dashboard.
+Press Ctrl+C in that terminal before starting another dashboard on the same port.
+
+### Demo dates
+
+Use one of these startup commands to set the reporting date for the session.
+
+**December 23, 2026** (Monday December 21 through Friday December 25)
+
+```powershell
+docker run --rm -p 127.0.0.1:8080:8080 str-mission-app:dynamic --date=2026-12-23
+```
+
+**December 30, 2026** (Monday December 28 through Friday January 1, 2027)
+
+```powershell
+docker run --rm -p 127.0.0.1:8080:8080 str-mission-app:dynamic --date=2026-12-30
+```
+
+Open any of these links while the dashboard runs.
+
+- [Default reporting date](http://127.0.0.1:8080/)
+- [December 23, 2026](http://127.0.0.1:8080/?date=2026-12-23)
+- [December 30, 2026](http://127.0.0.1:8080/?date=2026-12-30)
+
+Use a valid calendar date in `YYYY-MM-DD` format. Each request uses the first valid date from the URL, then the startup argument, then the container's system date. Invalid or empty dates are ignored. Removing the query restores the startup default. Overrides leave the CSV and stored statuses unchanged.
+
+### Text reports
+
+The CLI also accepts `--date=2026-12-23` or `--date=2026-12-30` after `--mode=cli`. Without a valid argument it uses the container's system date.
 
 To print the combined report and save UTF-8 files, run the CLI in a separate terminal.
 
 ```powershell
 New-Item -ItemType Directory -Force -Path ./reports | Out-Null
-docker run --rm -v "${PWD}/reports:/app/reports" str-mission-app --mode=cli
+docker run --rm -v "${PWD}/reports:/app/reports" str-mission-app:dynamic --mode=cli
 ```
 
 The volume mount saves files from `/app/reports/` in Docker to `./reports/` in the repository.
@@ -58,8 +86,8 @@ The Docker container must be running with the H2 console enabled. The console is
 Stop any dashboard using port 8080 first. From the repository root, build and start the application.
 
 ```sh
-docker build -t str-mission-app .
-docker run --rm -d --name str-dashboard -p 127.0.0.1:8080:8080 -e SPRING_H2_CONSOLE_ENABLED=true -e SPRING_H2_CONSOLE_SETTINGS_WEBALLOWOTHERS=true str-mission-app
+docker build -t str-mission-app:dynamic .
+docker run --rm -d --name str-dashboard -p 127.0.0.1:8080:8080 -e SPRING_H2_CONSOLE_ENABLED=true -e SPRING_H2_CONSOLE_SETTINGS_WEBALLOWOTHERS=true str-mission-app:dynamic
 ```
 
 Open the [H2 console](http://127.0.0.1:8080/h2-console/) and enter these settings.
