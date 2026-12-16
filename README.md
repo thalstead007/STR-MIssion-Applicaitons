@@ -1,18 +1,18 @@
 # STR Mission Applications
 
-This read-only prototype shows mission tasks, flights and currency requirements on a dashboard and exports the same five reports as plain text. The synthetic data has due dates from December 18 through December 30, 2026. The tracked text reports show December 23.
+This read-only prototype shows mission tasks, flights and currency requirements on a dashboard and exports the same five reports as plain text. The synthetic data has due dates from December 18 through December 30, 2026. The tracked text reports show December 23 as an initial example.
 
 Use a running Docker installation with Linux containers. Docker builds Java and Maven dependencies inside the image. The examples use PowerShell from the repository root and require port 8080 for the dashboard.
 
 ## Run reports
 
-Build from the repository root in PowerShell.
+1. Build from the repository root in PowerShell.
 
 ```powershell
 docker build -t str-mission-app:dynamic .
 ```
 
-Start the [local dashboard](http://127.0.0.1:8080/) with the following command.
+2. Start the [local dashboard](http://127.0.0.1:8080/) with the following command.
 
 ```powershell
 docker run --rm -p 127.0.0.1:8080:8080 str-mission-app:dynamic
@@ -22,7 +22,7 @@ Press Ctrl+C in that terminal before starting another dashboard on the same port
 
 ### Demo dates
 
-Use one of these startup commands to set the reporting date for the session.
+3. Use one of these startup commands to set the reporting date for the session.
 
 **December 23, 2026** (Monday December 21 through Friday December 25)
 
