@@ -1,0 +1,30 @@
+task,input_date,due_date,status,category
+Complete maintenance sign-off,2026-12-16,2026-12-18,,TASK
+Submit supply inventory,2026-12-16,2026-12-18,COMPLETE,TASK
+Prepare Monday morning brief,2026-12-17,2026-12-21,COMPLETE,TASK
+Review maintenance schedule,2026-12-18,2026-12-21,COMPLETE,TASK
+Morning training flight,2026-12-18,2026-12-21,COMPLETE,FLIGHT
+Review qualification records,2026-12-18,2026-12-21,COMPLETE,CURRENCY
+Confirm equipment availability,2026-12-18,2026-12-22,,TASK
+Submit administrative paperwork,2026-12-21,2026-12-22,COMPLETE,TASK
+Formation training flight,2026-12-21,2026-12-22,COMPLETE,FLIGHT
+Review instrument currency,2026-12-21,2026-12-22,,CURRENCY
+Call machine shop about tow bar,2026-12-21,2026-12-23,,TASK
+Review outstanding supply requests,2026-12-21,2026-12-23,,TASK
+Submit training documentation,2026-12-22,2026-12-23,COMPLETE,TASK
+Coordinate maintenance inspection,2026-12-22,2026-12-23,,TASK
+Morning proficiency flight,2026-12-21,2026-12-23,,FLIGHT
+Afternoon training flight,2026-12-22,2026-12-23,,FLIGHT
+Update flight currency records,2026-12-21,2026-12-23,,CURRENCY
+Verify qualification documentation,2026-12-22,2026-12-23,COMPLETE,CURRENCY
+Review equipment readiness,2026-12-22,2026-12-24,,TASK
+Scheduled proficiency flight,2026-12-22,2026-12-24,,FLIGHT
+Review quarterly currency paperwork,2026-12-22,2026-12-24,,CURRENCY
+Prepare Friday status rollup,2026-12-21,2026-12-25,,TASK
+Submit weekly maintenance summary,2026-12-22,2026-12-25,,TASK
+Complete supply reconciliation,2026-12-21,2026-12-25,COMPLETE,TASK
+Scheduled training flight,2026-12-22,2026-12-25,,FLIGHT
+Submit currency documentation,2026-12-22,2026-12-25,,CURRENCY
+Coordinate next week's flight schedule,2026-12-23,2026-12-28,,TASK
+Scheduled training flight,2026-12-23,2026-12-29,,FLIGHT
+Review upcoming qualification requirements,2026-12-23,2026-12-30,,CURRENCY
