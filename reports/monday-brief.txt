@@ -1,0 +1,29 @@
+Monday Brief | December 21, 2026
+Reporting week: 2026-12-21 through 2026-12-25
+
+2026-12-21 | TASK | COMPLETE | Prepare Monday morning brief
+2026-12-21 | TASK | COMPLETE | Review maintenance schedule
+2026-12-21 | FLIGHT | COMPLETE | Morning training flight
+2026-12-21 | CURRENCY | COMPLETE | Review qualification records
+2026-12-22 | TASK | OVERDUE | Confirm equipment availability
+2026-12-22 | TASK | COMPLETE | Submit administrative paperwork
+2026-12-22 | FLIGHT | COMPLETE | Formation training flight
+2026-12-22 | CURRENCY | OVERDUE | Review instrument currency
+2026-12-23 | TASK | INCOMPLETE | Call machine shop about tow bar
+2026-12-23 | TASK | INCOMPLETE | Review outstanding supply requests
+2026-12-23 | TASK | COMPLETE | Submit training documentation
+2026-12-23 | TASK | INCOMPLETE | Coordinate maintenance inspection
+2026-12-23 | FLIGHT | INCOMPLETE | Morning proficiency flight
+2026-12-23 | FLIGHT | INCOMPLETE | Afternoon training flight
+2026-12-23 | CURRENCY | INCOMPLETE | Update flight currency records
+2026-12-23 | CURRENCY | COMPLETE | Verify qualification documentation
+2026-12-24 | TASK | UPCOMING | Review equipment readiness
+2026-12-24 | FLIGHT | UPCOMING | Scheduled proficiency flight
+2026-12-24 | CURRENCY | UPCOMING | Review quarterly currency paperwork
+2026-12-25 | TASK | UPCOMING | Prepare Friday status rollup
+2026-12-25 | TASK | UPCOMING | Submit weekly maintenance summary
+2026-12-25 | TASK | COMPLETE | Complete supply reconciliation
+2026-12-25 | FLIGHT | UPCOMING | Scheduled training flight
+2026-12-25 | CURRENCY | UPCOMING | Submit currency documentation
+
+Total: 24

@@ -1,0 +1,33 @@
+Daily Agenda | December 23, 2026
+Reporting week: 2026-12-21 through 2026-12-25
+
+Overdue Tasks (2)
+2026-12-18 | TASK | OVERDUE | Complete maintenance sign-off
+2026-12-22 | TASK | OVERDUE | Confirm equipment availability
+
+Today's Tasks (4)
+2026-12-23 | TASK | INCOMPLETE | Call machine shop about tow bar
+2026-12-23 | TASK | INCOMPLETE | Review outstanding supply requests
+2026-12-23 | TASK | COMPLETE | Submit training documentation
+2026-12-23 | TASK | INCOMPLETE | Coordinate maintenance inspection
+
+Today's Flights (2)
+2026-12-23 | FLIGHT | INCOMPLETE | Morning proficiency flight
+2026-12-23 | FLIGHT | INCOMPLETE | Afternoon training flight
+
+Upcoming Tasks (3)
+2026-12-24 | TASK | UPCOMING | Review equipment readiness
+2026-12-25 | TASK | UPCOMING | Prepare Friday status rollup
+2026-12-25 | TASK | UPCOMING | Submit weekly maintenance summary
+
+Overdue Currency Requirements (1)
+2026-12-22 | CURRENCY | OVERDUE | Review instrument currency
+
+Today's Currency Requirements (1)
+2026-12-23 | CURRENCY | INCOMPLETE | Update flight currency records
+
+Upcoming Currency Requirements (2)
+2026-12-24 | CURRENCY | UPCOMING | Review quarterly currency paperwork
+2026-12-25 | CURRENCY | UPCOMING | Submit currency documentation
+
+Total: 15

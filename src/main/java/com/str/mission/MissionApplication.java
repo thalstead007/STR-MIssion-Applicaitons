@@ -1,5 +1,6 @@
 package com.str.mission;
 
+import java.io.IOException;
 import java.util.Arrays;
 
 import org.springframework.boot.SpringApplication;
@@ -8,14 +9,13 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class MissionApplication {
-    static final String GREETING = "Hello World";
-
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         if (Arrays.asList(args).contains("--mode=cli")) {
             SpringApplication app = new SpringApplication(MissionApplication.class);
             app.setWebApplicationType(WebApplicationType.NONE);
             try (var context = app.run(args)) {
-                System.out.println(GREETING);
+                Reports reports = context.getBean(ReportService.class).generate();
+                TextReportWriter.write(ReportView.from(reports));
             }
             return;
         }

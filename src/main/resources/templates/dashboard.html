@@ -12,26 +12,25 @@
     <span th:text="${date}"></span>
 </header>
 <main>
-    <section>
-        <h2>Flight Info</h2>
-        <span th:text="${date}"></span>
-    </section>
-    <section class="agenda">
-        <h2>Daily Agenda</h2>
-        <span th:text="${date}"></span>
-        <p th:text="${greeting}"></p>
-    </section>
-    <section>
-        <h2>Currency</h2>
-        <span th:text="${date}"></span>
-    </section>
-    <section>
-        <h2>Monday Brief</h2>
-        <span th:text="${monday}"></span>
-    </section>
-    <section>
-        <h2>Friday Status</h2>
-        <span th:text="${friday}"></span>
+    <section th:each="report : ${reports}" th:class="${report.key}">
+        <div class="heading">
+            <h2 th:text="${report.title}"></h2>
+            <span th:text="|${report.total()} items|"></span>
+        </div>
+        <span th:text="${report.date}"></span>
+        <div th:each="group : ${report.groups}" th:classappend="${group.title.startsWith('Upcoming')} ? 'upcoming'">
+            <h3 th:if="${!group.title.isEmpty()}" th:text="|${group.title} (${group.items.size()})|"></h3>
+            <ul>
+                <li th:each="item : ${group.items}">
+                    <div th:text="${item.task}"></div>
+                    <small>
+                        <time th:text="${item.dueDate}"></time>
+                        <span th:text="${item.category}"></span>
+                        <strong th:text="${item.status}"></strong>
+                    </small>
+                </li>
+            </ul>
+        </div>
     </section>
 </main>
 </body>
