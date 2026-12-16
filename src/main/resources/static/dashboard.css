@@ -3,9 +3,9 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: #eff3f7;
+    background: #E5E7EB;
     color: #17324a;
-    font: 1rem/1.5 system-ui, sans-serif;
+    font: 1rem/1.35 system-ui, sans-serif;
 }
 
 header {
@@ -13,7 +13,7 @@ header {
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 1.5rem;
+    padding: 0.75rem 1.25rem;
     background: #17324a;
     color: white;
 }
@@ -36,16 +36,18 @@ main {
 }
 
 section {
-    background: white;
-    border: 1px solid #cedae4;
+    background: #F1EFE9;
+    font-size: 0.92rem;
     border-radius: 0.5rem;
     min-width: 0;
     overflow-wrap: anywhere;
     padding: 1rem;
 }
 
-section > span, .heading span {
-    color: #52677a;
+section > time {
+    display: block;
+    margin: 0.1rem 0 0.45rem;
+    color: #465e73;
     font-size: 0.9rem;
 }
 
@@ -57,33 +59,51 @@ section > span, .heading span {
 .daily-agenda {
     grid-area: agenda;
     align-self: stretch;
-    border-top: 4px solid #087e80;
+    background: #FFFFFF;
+    font-size: 1rem;
 }
 
-.heading, small {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.2rem 0.6rem;
+.daily-agenda h2 { font-size: 1.45rem; }
+.today > div:not(.completed) li { font-size: 1.0625rem; }
+.completed {
+    background: #F8F9FA;
+    margin: 0.5rem -0.5rem 0;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.92rem;
 }
-
-.heading { justify-content: space-between; }
+.completed h4 { margin-top: 0; }
 
 h3 {
-    margin: 1rem 0 0;
-    background: #eff3f7;
-    font-size: 1rem;
-    padding: 0.4rem 0.5rem;
+    margin: 0.7rem 0 0.2rem;
+    border-top: 1px solid #c6cfd6;
+    font-size: 1em;
+    padding-top: 0.4rem;
+}
+
+h4 {
+    margin: 0.55rem 0 0.1rem;
+    color: #465e73;
+    font-size: 0.82rem;
+    letter-spacing: 0.035em;
 }
 
 ul { list-style: none; margin: 0; padding: 0; }
-li { padding: 0.6rem 0; font-size: 0.95rem; }
-li + li { border-top: 1px solid #e0e7ed; }
-small { margin-top: 0.2rem; font-size: 0.75rem; color: #435d72; }
-strong { margin-left: auto; letter-spacing: 0.03em; }
-.daily-agenda li { font-size: 1rem; font-weight: 600; }
-.daily-agenda small { font-weight: 400; }
-.daily-agenda .upcoming li { font-weight: 400; }
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+}
+
+li + li { border-top: 1px solid rgba(23, 50, 74, 0.09); }
+.prefix { color: #465e73; font-size: 0.92em; }
+.upcoming { font-size: 0.86rem; }
+strong { flex: none; font-size: 0.82rem; }
+.Overdue { color: #B91C1C; }
+.Complete { color: #15803D; }
+.friday-status .Complete { background: #F8F9FA; padding: 0 0.2rem; }
 
 @media (max-width: 62rem) {
     main {

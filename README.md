@@ -1,5 +1,9 @@
 # STR Mission Applications
 
+This read-only prototype shows mission tasks, flights and currency requirements on a dashboard and exports the same five reports as plain text. The demo uses synthetic data for December 21–25, 2026, with December 23 fixed as today.
+
+Use a running Docker installation with Linux containers. Docker builds Java and Maven dependencies inside the image. The examples use PowerShell from the repository root and require port 8080 for the dashboard.
+
 ## Run reports
 
 Build from the repository root in PowerShell.
@@ -13,6 +17,8 @@ Start the [local dashboard](http://127.0.0.1:8080/) with the following command.
 ```powershell
 docker run --rm -p 127.0.0.1:8080:8080 str-mission-app
 ```
+
+Press Ctrl+C in that terminal to stop the dashboard.
 
 To print the combined report and save UTF-8 files, run the CLI in a separate terminal.
 
@@ -38,6 +44,10 @@ Each CLI run replaces these six files.
 - `currency.txt`
 - `friday-status.txt`
 - `combined-report.txt`
+
+The Daily Agenda groups overdue, current and upcoming work through Friday, including overdue items from earlier weeks. Flight Info and Currency cover today through Friday. Monday Brief lists unfinished work due this week. Friday Status lists completed and overdue work due this week.
+
+Run locally only. There is no authentication, scheduling or persistent database. The CLI writes files sequentially. If a write fails, correct the error and rerun to refresh the entire set.
 
 ## Database Verification
 

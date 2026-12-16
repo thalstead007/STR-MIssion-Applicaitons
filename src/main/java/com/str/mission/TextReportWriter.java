@@ -25,18 +25,24 @@ final class TextReportWriter {
     private static String format(ReportView report) {
         var text = new StringBuilder();
         text.append(report.title()).append(" | ").append(report.date()).append('\n');
-        text.append("Reporting week: ").append(ReportService.MONDAY).append(" through ")
-                .append(ReportService.FRIDAY).append('\n');
-        for (var group : report.groups()) {
-            text.append('\n');
-            if (!group.title().isEmpty()) {
-                text.append(group.title()).append(" (").append(group.items().size()).append(")\n");
+        for (var section : report.sections()) {
+            if (!section.title().isEmpty()) {
+                text.append('\n').append(section.title()).append('\n');
             }
-            for (var item : group.items()) {
-                text.append(item.dueDate()).append(" | ").append(item.category()).append(" | ")
-                        .append(item.status()).append(" | ").append(item.task()).append('\n');
+            for (var group : section.groups()) {
+                if (!group.title().isEmpty()) {
+                    text.append("  ").append(group.title()).append('\n');
+                }
+                for (var row : group.rows()) {
+                    text.append(group.title().isEmpty() ? "  " : "    ");
+                    text.append(row.prefix()).append(row.item().task());
+                    if (!row.indicator().isEmpty()) {
+                        text.append(" | ").append(row.indicator());
+                    }
+                    text.append('\n');
+                }
             }
         }
-        return text.append("\nTotal: ").append(report.total()).append('\n').toString();
+        return text.toString();
     }
 }

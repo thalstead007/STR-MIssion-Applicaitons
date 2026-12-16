@@ -5,6 +5,7 @@ import static com.str.mission.ReportItem.Status.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -32,14 +33,29 @@ public class ReportService {
                 .toList();
         var week = items.stream().filter(item -> !item.dueDate().isBefore(MONDAY)).toList();
 
+        var priority = Comparator.comparing(ReportItem::dueDate)
+                .thenComparing(item -> item.status() == COMPLETE);
+        var agenda = items.stream()
+                .filter(item -> item.status() != COMPLETE || !item.dueDate().isBefore(TODAY))
+                // Overdue items keep ID order. Today and upcoming use category declaration order.
+                .sorted(priority.thenComparing(item -> item.status() == OVERDUE || item.status() == COMPLETE
+                        ? 0 : item.category().ordinal()).thenComparingLong(ReportItem::id))
+                .toList();
+        var remaining = week.stream().filter(item -> !item.dueDate().isBefore(TODAY))
+                .sorted(priority.thenComparingLong(ReportItem::id)).toList();
+
         return new Reports(
-                new Reports.Report(MONDAY, week),
-                new Reports.Report(TODAY, week.stream().filter(item -> item.category() == FLIGHT).toList()),
-                agenda(items),
-                new Reports.Report(TODAY, week.stream().filter(item -> item.category() == CURRENCY).toList()),
-                new Reports.FridayStatus(FRIDAY,
-                        week.stream().filter(item -> item.status() == COMPLETE).toList(),
-                        week.stream().filter(item -> item.status() != COMPLETE).toList()));
+                new Reports.Report(MONDAY, week.stream().filter(item -> item.status() != COMPLETE).toList()),
+                categoryReport(remaining, FLIGHT),
+                new Reports.Report(TODAY, agenda),
+                categoryReport(remaining, CURRENCY),
+                new Reports.Report(FRIDAY, week.stream()
+                        .filter(item -> item.status() == OVERDUE || item.status() == COMPLETE)
+                        .sorted(priority.thenComparingLong(ReportItem::id)).toList()));
+    }
+
+    private static Reports.Report categoryReport(List<ReportItem> items, Category category) {
+        return new Reports.Report(TODAY, items.stream().filter(item -> item.category() == category).toList());
     }
 
     private static Status displayStatus(MissionItemRepository.Item item) {
@@ -47,24 +63,5 @@ public class ReportService {
         if (item.dueDate().isBefore(TODAY)) return OVERDUE;
         if (item.dueDate().isAfter(TODAY)) return UPCOMING;
         return INCOMPLETE;
-    }
-
-    private static Reports.DailyAgenda agenda(List<ReportItem> items) {
-        return new Reports.DailyAgenda(TODAY,
-                matching(items, TASK, OVERDUE),
-                today(items, TASK),
-                today(items, FLIGHT),
-                matching(items, TASK, UPCOMING),
-                matching(items, CURRENCY, OVERDUE),
-                matching(items, CURRENCY, INCOMPLETE),
-                matching(items, CURRENCY, UPCOMING));
-    }
-
-    private static List<ReportItem> today(List<ReportItem> items, Category category) {
-        return items.stream().filter(item -> item.category() == category && item.dueDate().equals(TODAY)).toList();
-    }
-
-    private static List<ReportItem> matching(List<ReportItem> items, Category category, Status status) {
-        return items.stream().filter(item -> item.category() == category && item.status() == status).toList();
     }
 }

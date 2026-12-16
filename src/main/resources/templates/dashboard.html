@@ -13,23 +13,20 @@
 </header>
 <main>
     <section th:each="report : ${reports}" th:class="${report.key}">
-        <div class="heading">
-            <h2 th:text="${report.title}"></h2>
-            <span th:text="|${report.total()} items|"></span>
-        </div>
-        <span th:text="${report.date}"></span>
-        <div th:each="group : ${report.groups}" th:classappend="${group.title.startsWith('Upcoming')} ? 'upcoming'">
-            <h3 th:if="${!group.title.isEmpty()}" th:text="|${group.title} (${group.items.size()})|"></h3>
-            <ul>
-                <li th:each="item : ${group.items}">
-                    <div th:text="${item.task}"></div>
-                    <small>
-                        <time th:text="${item.dueDate}"></time>
-                        <span th:text="${item.category}"></span>
-                        <strong th:text="${item.status}"></strong>
-                    </small>
-                </li>
-            </ul>
+        <h2 th:text="${report.title}"></h2>
+        <time th:text="${report.date}"></time>
+        <div th:each="part : ${report.sections}" th:class="${#strings.toLowerCase(part.title)}">
+            <h3 th:if="${!part.title.isEmpty()}" th:text="${part.title}"></h3>
+            <div th:each="group : ${part.groups}" th:class="${group.title == 'Completed'} ? 'completed'">
+                <h4 th:if="${!group.title.isEmpty()}" th:text="${group.title}"></h4>
+                <ul>
+                    <li th:each="row : ${group.rows}">
+                        <span><span class="prefix" th:text="${row.prefix}"></span><span th:text="${row.item.task}"></span></span>
+                        <strong th:if="${!row.indicator.isEmpty()}" th:class="${row.indicator}"
+                                th:text="${row.indicator}"></strong>
+                    </li>
+                </ul>
+            </div>
         </div>
     </section>
 </main>
