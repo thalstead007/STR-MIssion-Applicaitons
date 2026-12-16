@@ -2,9 +2,24 @@
 
 This read-only prototype shows mission tasks, flights and currency requirements on a dashboard and exports the same five reports as plain text. The synthetic data has due dates from December 18 through December 30, 2026. The tracked text reports show December 23 as an initial example.
 
-Use a running Docker installation with Linux containers. Docker builds Java and Maven dependencies inside the image. The examples use PowerShell from the repository root and require port 8080 for the dashboard.
+## Quick Start
+
+Start Docker with Docker Compose and Linux containers enabled. With port 8080 available, run this command from the cloned repository root.
+
+```sh
+docker compose up --build
+```
+
+Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). The application loads the sample data into its in-memory H2 database automatically. Compose defaults to **December 23, 2026**.
+
+- [December 23, 2026](http://127.0.0.1:8080/?date=2026-12-23)
+- [December 30, 2026](http://127.0.0.1:8080/?date=2026-12-30)
+
+Press Ctrl+C to stop Compose before using the individual Docker commands below. Running the image directly without a date uses the container's system date.
 
 ## Run reports
+
+Docker builds Java and Maven dependencies inside the image. The examples use PowerShell from the repository root and require port 8080 for the dashboard.
 
 1. Build from the repository root in PowerShell.
 

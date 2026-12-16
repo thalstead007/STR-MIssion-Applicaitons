@@ -1,0 +1,6 @@
+services:
+  dashboard:
+    build: .
+    command: ["--date=2026-12-23"]
+    ports:
+      - "127.0.0.1:8080:8080"
