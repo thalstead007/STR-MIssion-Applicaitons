@@ -4,3 +4,8 @@ services:
     command: ["--date=2026-12-23"]
     ports:
       - "127.0.0.1:8080:8080"
+  reports:
+    build: .
+    command: ["--mode=cli", "--date=2026-12-23"]
+    volumes:
+      - ./reports:/app/reports

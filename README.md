@@ -12,6 +12,8 @@ docker compose up --build
 
 Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). The application loads the sample data into its in-memory H2 database automatically. Compose defaults to **December 23, 2026**.
 
+At startup, the `reports` service runs the CLI once and replaces the six text files in `./reports/` with the December 23 reports. Exit code 0 means the export succeeded. The dashboard keeps running. URL date overrides affect only the dashboard. To export another date, use the [standalone CLI](#text-reports).
+
 - [December 23, 2026](http://127.0.0.1:8080/?date=2026-12-23)
 - [December 30, 2026](http://127.0.0.1:8080/?date=2026-12-30)
 
