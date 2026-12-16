@@ -63,13 +63,23 @@ Use a valid calendar date in `YYYY-MM-DD` format. Each request uses the first va
 
 ### Text reports
 
-The CLI also accepts `--date=2026-12-23` or `--date=2026-12-30` after `--mode=cli`. Without a valid argument it uses the container's system date.
+Use the `str-mission-app:dynamic` image built in step 1 above. Without a valid date the CLI uses the container's system date.
 
 To print the combined report and save UTF-8 files, run the CLI in a separate terminal.
 
 ```powershell
 New-Item -ItemType Directory -Force -Path ./reports | Out-Null
 docker run --rm -v "${PWD}/reports:/app/reports" str-mission-app:dynamic --mode=cli
+```
+
+To replace the six files for a specific date, choose one command. Neither command changes the running dashboard.
+
+```powershell
+# December 30, 2026
+docker run --rm -v "${PWD}/reports:/app/reports" str-mission-app:dynamic --mode=cli --date=2026-12-30
+
+# Restore the December 23, 2026 demo reports
+docker run --rm -v "${PWD}/reports:/app/reports" str-mission-app:dynamic --mode=cli --date=2026-12-23
 ```
 
 The volume mount saves files from `/app/reports/` in Docker to `./reports/` in the repository.
